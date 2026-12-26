@@ -1,1 +1,28 @@
-{}
+{
+  "extraKnownMarketplaces": {
+    "fanth": {
+      "source": {
+        "source": "github",
+        "repo": "fanthpl/claude-config"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "fanth@fanth": true,
+    "convex@fanth": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude plugin marketplace add fanthpl/claude-config && claude plugin install fanth@fanth --scope project"
+          }
+        ]
+      }
+    ]
+  }
+}
